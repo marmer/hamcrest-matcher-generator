@@ -45,6 +45,11 @@
       "groupName": "Kotlin"
     },
     {
+      "description": "Kotlin 2.5 compilers reject language and API version 1.9, which the generated DSL promises (spec 104); hold the toolchain below 2.5 until that promise is raised",
+      "matchPackageNames": ["org.jetbrains.kotlin:*"],
+      "allowedVersions": "<2.5"
+    },
+    {
       "description": "JavaParser, compile-testing and ArchUnit each get their own PR: each is a large version jump",
       "matchPackageNames": [
         "com.github.javaparser:javaparser-core",
