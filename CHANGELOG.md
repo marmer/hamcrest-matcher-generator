@@ -2,6 +2,13 @@
 
 This project uses semantic versioning. See https://semver.org/
 
+## [6.0.1](https://github.com/marmer/hamcrest-matcher-generator/compare/6.0.0...6.0.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** update non-major dependencies ([#513](https://github.com/marmer/hamcrest-matcher-generator/issues/513)) ([c20c66c](https://github.com/marmer/hamcrest-matcher-generator/commit/c20c66c63c4548505732c0d137c3bac7c0cfd3cd))
+
 ## [6.0.0](https://github.com/marmer/hamcrest-matcher-generator/compare/5.1.0...6.0.0) (2026-11-15)
 
 

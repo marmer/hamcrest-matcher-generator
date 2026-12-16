@@ -75,8 +75,8 @@ the release keeps them current.
 
 ```xml
 <properties>
-    <hamcrest-matcher-generator.version>6.0.0</hamcrest-matcher-generator.version> <!-- x-release-please-version -->
-    <assertj-assertion-generator.version>6.0.0</assertj-assertion-generator.version> <!-- x-release-please-version -->
+    <hamcrest-matcher-generator.version>6.0.1</hamcrest-matcher-generator.version> <!-- x-release-please-version -->
+    <assertj-assertion-generator.version>6.0.1</assertj-assertion-generator.version> <!-- x-release-please-version -->
 </properties>
 ```
 
@@ -146,7 +146,7 @@ AssertJ, the same way:
 
 <!-- snippet: example-gradle-java/build.gradle.kts#gradle-version -->
 ```kotlin
-val matcherGeneratorVersion = "6.0.0" // x-release-please-version
+val matcherGeneratorVersion = "6.0.1" // x-release-please-version
 ```
 <!-- end snippet -->
 

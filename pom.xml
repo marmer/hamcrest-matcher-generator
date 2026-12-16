@@ -2,7 +2,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>io.github.marmer.testutils</groupId>
     <artifactId>matcher-generator-parent</artifactId>
-    <version>6.0.0</version>
+    <version>6.0.1</version>
     <packaging>pom</packaging>
     <name>Matcher Generator</name>
     <description>Generates Hamcrest matchers and AssertJ assertions for model classes (or other classes with property
