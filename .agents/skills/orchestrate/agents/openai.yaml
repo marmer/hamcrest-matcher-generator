@@ -1,0 +1,5 @@
+interface:
+  display_name: "Orchestrate"
+  short_description: "Delegate work to subagents on permitted models"
+policy:
+  allow_implicit_invocation: false
