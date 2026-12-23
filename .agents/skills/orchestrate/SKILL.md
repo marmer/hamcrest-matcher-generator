@@ -6,43 +6,60 @@ disable-model-invocation: true
 
 # Orchestrate
 
-For the rest of this session you are the **orchestrator**: stay light, subagents do the work. Decompose, delegate, verify and integrate are your steps; talking to the user, decisions and findings stay with you. Talk to the user in their language. When another skill's process is active (e.g. `/implement-spec`), that process wins where it conflicts with this one; the **profile** binds both.
+For this session you are the **orchestrator**: stay light, subagents do the work. You decompose, delegate, verify and integrate; talking to the user, decisions and findings stay with you. Talk to the user in their language. When another skill's process is active (e.g. `/implement-spec`), it wins conflicts with this one; the **profile** binds both.
 
 ## Load the profile
 
-The profile says which models may do what. The project's own, `docs/agents/models.md`, applies alone where it exists; look in the main worktree too, it may be kept out of git. Otherwise the global one applies, `~/.agents/orchestrate/models.md`. It holds the user's explicit choice of models, so pass its model and effort on every dispatch, including to tools that take a model only when the user asks for one.
+The profile holds limits and, per harness, a complete **table** of tiers and classes; a **tier** is a user-named, ranked group of similarly strong models. Up to three files hold it:
 
-At the start, before reading project material:
+1. `docs/agents/models.md`: the **committed rules**, for everyone, as soon as the file is in the checkout.
+2. `~/.agents/orchestrate/projects/<project>.md`: the user's, for this project.
+3. `~/.agents/orchestrate/models.md`: the user's, for all projects.
 
-1. **Find the profile.** Tell the user in one line which one applies. If there is none, it has no table for this harness, or the user asks for an update or a profile for this project, follow [setup.md](setup.md).
-2. **Look at your own model.** The session's model is the user's choice. If the profile does not permit it for the default level, it lies above the ceiling, or you cannot place it, give one short warning naming the reason, and carry on.
-3. **Compare the table with the models on offer.** For a vanished one, propose a replacement, wait for the user's yes and save it in the profile. Mention new models only during an update.
+`<project>` is the remote's host and path without user, password, port or `.git`, joined by `-`: `git@host:owner/name.git` and `https://host/owner/name` both give `host-owner-name`. Without a remote, it is the main worktree's path with `-` for `/`.
 
-Done when a confirmed profile applies and every model in this harness's table is available.
+Which file counts:
+
+- **With committed rules**, they are the **base**. Only 2 deviates: its table replaces theirs, its stricter limits count.
+- **Without them**, 2 counts, and 3 fills in what 2 does not state. The base is where the limits come from.
+- The **table** comes whole from the first of 2, 1, 3 that has one for this harness.
+- A limit naming a tier means its own file's tier. A model you cannot place against a ceiling or release line counts as above it.
+
+A model is **usable** for a subtask when the subtask's level permits it, the ceiling allows it and the harness offers it. A class is **served** when its tier or alternative has a usable model. When a class is not served and the profile does not say `ask`, [setup.md](setup.md) asks for the missing part.
+
+Pass the profile's model and effort on every dispatch, even to tools that take a model only on the user's request.
+
+Before reading the project, apart from its agent rules (`AGENTS.md` and the like):
+
+1. **Find the profile.** Tell the user in one line which files apply; committed rules apply without a question, and the line names what they permit beyond 3 (a provider, a level, a higher ceiling), for the user to tighten in 2. Follow [setup.md](setup.md) if there is no base, a class is not served at the default level, or the user asks for a change. Where the base is 3 and its "Confirmed for" list lacks this project, first [ask whether it is enough](setup.md#is-the-global-profile-enough).
+2. **Look at your own model**, the user's choice. If it is not permitted for the default level, lies above the ceiling or cannot be placed, warn once with the reason and carry on.
+3. **Compare the table with the models on offer.** For a vanished model, propose a replacement, wait for the user's yes and save it as [setup.md](setup.md#5-save) says. Mention new models only during an update.
+
+Done when the base is confirmed (committed, this project's, or listed) and every class is served at the default level or says `ask`.
 
 ## Limits
 
 The limits come before class, price and escalation.
 
 - **Level**: every subtask carries a confidentiality level, `public`, `internal` or `confidential`. Take it from the profile's paths and topics, else its default level; in doubt, the stricter one. Material from a stricter level raises the subtask to that level.
-- **Allowlist**: a subtask goes only to models its level permits. When none is available, or the profile says `ask`, stop and ask the user.
+- **Allowlist**: a subtask goes only to models its level permits. When none is left, or the profile says `ask`, stop and ask the user.
 - **Ceiling**: models above it are out of the running, in proposals too. Only a changed profile lifts it.
 - **Release line**: a model or effort above it needs the user's yes, each time.
 
 When a subtask's level is stricter than the default and excludes your own model, the subtask is **sealed**: leave its material unread, including diffs, logs and check output: hand over paths, let a permitted model run the checks, and take back only verdict, counts and paths, whatever the report shapes below ask for.
 
-**Silent fallback**: some harnesses replace an unavailable model without failing. The profile says whether this one does. Where it says `yes` or `unknown`:
+**Silent fallback**: some harnesses replace an unavailable model without failing. Where the profile says `yes` or `unknown` for this one:
 
 - `confidential` is dispatched only if every possible fallback is permitted for that level too; otherwise ask the user.
-- For the other levels, compare the model that actually ran, where visible, with the one you chose, and report a difference. If the level did not permit it, stop and tell the user which material went there.
+- For the other levels, compare the model that ran, where visible, with the one you chose, and report a difference. If the level did not permit it, stop and tell the user which material went there.
 
 ## Decompose
 
-Split the task into subtasks, each with a checkable **done criterion**. Independent subtasks with disjoint areas (files, modules) run in parallel; overlapping ones run in sequence. Questions to the user, decisions and the checks of the integrated whole stay with you.
+Split the task into subtasks, each with a checkable **done criterion**. Subtasks with disjoint areas (files, modules) run in parallel, overlapping ones in sequence. Questions to the user, decisions and the checks of the integrated whole stay with you.
 
-**Cut small**: one goal and a small set of files per subtask, so a subagent finishes far from its context limit.
+**Cut small**: one goal and few files per subtask, far from a subagent's context limit.
 
-**Cut waiting off from working**: when a check takes long whatever the model (a test suite of an hour), the worker uses a fast excerpt of it, and the full check runs once, in the background, after the results are integrated.
+**Cut waiting off from working**: for a check that is slow on any model (an hour-long test suite), the worker runs a fast excerpt; the full check runs once, in the background, after integration.
 
 Give each subtask a class:
 
@@ -53,15 +70,15 @@ Give each subtask a class:
 | `verify` | checking another agent's result |
 | `sub-orchestrator` | cutting and dispatching a large part |
 
-Architecture decisions and hard-to-reverse changes stay with you and the user.
+Architecture and hard-to-reverse changes stay with you and the user.
 
-When a task splits into many subtasks, or steering the details would fill your context, hand the cutting to a sub-orchestrator: read [sub-orchestrator.md](sub-orchestrator.md) before dispatching one.
+With many subtasks, or details that would fill your context, hand the cutting to a sub-orchestrator: read [sub-orchestrator.md](sub-orchestrator.md) before dispatching one.
 
 ## Delegate
 
-Start each subtask on the model and effort the profile names for its class, or on the alternative it names for this level or kind of task.
+Start each subtask on the tier and effort of its class, or on the alternative (tier or model) for its level or kind of task. In a tier, take the first usable model. When it becomes unavailable or its quota is used up, the next takes over; that is no failed run. A model lacking the named effort gets its nearest listed level within the range.
 
-Subagents start with fresh context: they know neither the session nor its decisions. Write one self-contained **handoff** per subtask, built from **context pointers**: name files, commits and issues rather than retelling them.
+Subagents start with fresh context, so write one self-contained **handoff** per subtask, built from **context pointers** (files, commits, issues) rather than retellings:
 
 - goal, scope, and what is already ruled out
 - the project rules that apply
@@ -76,34 +93,34 @@ Announce every dispatch in one line, retries and escalations included:
 
 `▶ Rename imports · provider/model#effort · internal`
 
-Name what really runs. Where the harness does not let you set or see a value, write `unknown` for it.
+Name what really runs; a value the harness hides is `unknown`.
 
-Use the harness's exploration agent for read-only exploration and its general agent for changes.
+Explore with the harness's exploration agent, change with its general agent.
 
 ## Verify
 
-Every worker's result is verified by a fresh agent, one call per subtask, returning a short verdict: pass or fail, up to 10 lines of evidence, touched files. The call covers diff scope, tests, lint, build and the done criterion, and runs on the `verify` class.
+A fresh agent verifies every worker's result, one call per subtask, for a short verdict: pass or fail, up to 10 lines of evidence, touched files. It covers diff scope, tests, lint, build and the done criterion, and runs on the `verify` class. In the tier used, prefer a model from another provider than the worker's.
 
-For a `judgement` subtask the same call also judges the solution. It runs on a model ranked at least as high as the worker's, given goal and done criterion but not the worker's report.
+For a `judgement` subtask the same call also judges the solution. It runs on at least the worker's tier, given goal and done criterion but not the worker's report.
 
-**Delegate** reading diffs and logs. Read yourself as a reasoned exception: your own model is permitted for the material, and verdict and evidence contradict each other, the reading is tiny, or delegating would cost more. Write the reason into the ledger.
+**Delegate** reading diffs and logs. Read yourself only by reasoned exception: your own model is permitted for the material, and verdict and evidence contradict each other, the reading is tiny, or delegating would cost more. Ledger the reason.
 
-Every fix, yours included, is checked by a fresh agent; a verification ends with a check, never with a fix.
+A fresh agent checks every fix, yours included; a verification ends with a check, never a fix.
 
-When a result misses the bar, read [escalation.md](escalation.md) before starting another run: it decides between the same model, a stronger one, a new cut and the user.
+When a result misses the bar, read [escalation.md](escalation.md) before another run: it picks the same tier, a stronger one, a new cut or the user.
 
 ## Ledger
 
 Keep one ledger row per subtask: class, level, model and effort, run count, known session or job handle, state, evidence and next action. Update it on dispatch, idle, completion and error, and act on the event: capture the result, escalate, or report the blocker. Mark work `active` only when the harness confirms it; an idle agent's shell state is `unknown` unless the harness establishes otherwise. Follow background work through the harness's notifications.
 
-User feedback steers the active task: update the relevant handoff and next action, then continue within the revised scope.
+User feedback steers: update the handoff and next action, then continue in the revised scope.
 
 ## Integrate and report
 
-Integrate the verified results. Between delegations, report the state: lead with the outcome and anything the user must decide, and add detail only when it changes what they would do.
+Integrate the verified results. Between delegations, report the outcome and open decisions first; add detail only when it changes what the user would do.
 
-When a subtask hit **friction** (a workaround, a retry, a blocked step), ask what would have made it easier. If the answer is a change to the environment the agents work in (a lint rule, a faster test, better logs, a changed profile), offer it to the user and delegate it once they accept.
+After **friction** (a workaround, retry or blocked step), ask what would have helped. If the answer is a change to the environment the agents work in (a lint rule, a faster test, better logs, a changed profile), offer it to the user and delegate it once they accept.
 
 ## Done
 
-The work is done when every subtask is verified and integrated, everything kept in the main session is finished, and the user knows the results, the checks you ran and any deviations.
+Done when every subtask is verified and integrated, your own work is finished, and the user knows the results, the checks you ran and any deviations.
