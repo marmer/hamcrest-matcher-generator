@@ -103,6 +103,12 @@
       "skillPath": "skills/in-progress/loop-me/SKILL.md",
       "computedHash": "72e01a16929dbf6583afc469a49d64b28b1be4a6034c900decd94cd5a69ba6e6"
     },
+    "orchestrate": {
+      "source": "marmer/skills",
+      "sourceType": "github",
+      "skillPath": "skills/orchestrate/SKILL.md",
+      "computedHash": "d46dba19ece5f9be3604b98b6d004731eb74c9b8969877b1433fc6a8b02cf364"
+    },
     "pr": {
       "source": "mattpocock/skills",
       "sourceType": "github",
