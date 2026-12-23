@@ -107,7 +107,7 @@
       "source": "marmer/skills",
       "sourceType": "github",
       "skillPath": "skills/orchestrate/SKILL.md",
-      "computedHash": "d46dba19ece5f9be3604b98b6d004731eb74c9b8969877b1433fc6a8b02cf364"
+      "computedHash": "68db0b3e9702c31d03fd94e8401a227a819709778f7e7573086bd2f6f6a32769"
     },
     "pr": {
       "source": "mattpocock/skills",
