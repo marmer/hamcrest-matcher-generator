@@ -2,6 +2,14 @@
 
 This project uses semantic versioning. See https://semver.org/
 
+## [6.0.2](https://github.com/marmer/hamcrest-matcher-generator/compare/6.0.1...6.0.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** update dependency com.github.javaparser:javaparser-core to v3.29.0 ([#523](https://github.com/marmer/hamcrest-matcher-generator/issues/523)) ([437df63](https://github.com/marmer/hamcrest-matcher-generator/commit/437df63f81b28d3a258d83b9e6afde3a5dea33f8))
+* **deps:** update non-major dependencies ([#527](https://github.com/marmer/hamcrest-matcher-generator/issues/527)) ([4e7d790](https://github.com/marmer/hamcrest-matcher-generator/commit/4e7d790a54c8cf6feaa82934a22f6a13b605c78a))
+
 ## [6.0.1](https://github.com/marmer/hamcrest-matcher-generator/compare/6.0.0...6.0.1) (2026-12-16)
 
 
