@@ -13,8 +13,8 @@
     <description>Renders the project documentation (arc42) to HTML and checks the result</description>
 
     <properties>
-        <asciidoctor.maven.plugin.version>3.2.0</asciidoctor.maven.plugin.version>
-        <asciidoctorj.version>3.0.1</asciidoctorj.version>
+        <asciidoctor.maven.plugin.version>3.3.0</asciidoctor.maven.plugin.version>
+        <asciidoctorj.version>3.1.0</asciidoctorj.version>
         <jsoup.version>1.24.1</jsoup.version>
         <!-- All Structurizr artifacts are updated together (ADR 0003): the rendering uses their jars as a CLI home. -->
         <structurizr.version>6.2.4</structurizr.version>
@@ -37,7 +37,7 @@
         <!-- Structurizr 6.2.3 pins jackson-databind 2.22.2, which carries four advisories fixed in 2.22.3 (OpenSSF Scorecard
             Vulnerabilities). Jackson reaches only the docs tooling, never a published jar. JacksonVersionTest keeps this at or
             above 2.22.3. A patch-level override keeps Structurizr 6.2.3 as the tested version (ADR 0003). -->
-        <jackson.version>2.23.0</jackson.version>
+        <jackson.version>2.23.1</jackson.version>
     </properties>
 
     <dependencyManagement>
@@ -52,8 +52,8 @@
                 <artifactId>jackson-databind</artifactId>
                 <version>${jackson.version}</version>
             </dependency>
-            <!-- jackson-annotations has no patch releases (2.23, not 2.23.0), so ${jackson.version} does not fit. Without this
-                pin Structurizr's 2.22 stays below the 2.23 that jackson-databind 2.23.0 needs (RequireUpperBoundDeps). -->
+            <!-- jackson-annotations has no patch releases (2.23, not 2.23.1), so ${jackson.version} does not fit. Without this
+                pin Structurizr's 2.22 stays below the 2.23 that jackson-databind 2.23.1 needs (RequireUpperBoundDeps). -->
             <dependency>
                 <groupId>com.fasterxml.jackson.core</groupId>
                 <artifactId>jackson-annotations</artifactId>
