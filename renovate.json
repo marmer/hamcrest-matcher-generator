@@ -45,9 +45,14 @@
       "groupName": "Kotlin"
     },
     {
-      "description": "Kotlin 2.5 compilers reject language and API version 1.9, which the generated DSL promises (spec 104); hold the toolchain below 2.5 until that promise is raised",
+      "description": "Kotlin 2.4 and newer compilers reject language and API version 1.9, which the generated DSL promises (spec 104); hold the toolchain below 2.4 until that promise is raised",
       "matchPackageNames": ["org.jetbrains.kotlin:*"],
-      "allowedVersions": "<2.5"
+      "allowedVersions": "<2.4"
+    },
+    {
+      "description": "KotlinPoet brings its kotlin-stdlib to the consumer's compile classpath (hamcrest-matcher-generator-kotlin), and an older Kotlin compiler rejects the metadata of a much newer stdlib: KotlinPoet 2.4.0 brings 2.4.20, which Kotlin 2.1.20 fails to compile against. 2.2.0 brings 2.1.21; hold it there until dropping older consumers is decided",
+      "matchPackageNames": ["com.squareup:kotlinpoet-jvm"],
+      "allowedVersions": "<2.3"
     },
     {
       "description": "JavaParser, compile-testing and ArchUnit each get their own PR: each is a large version jump",
@@ -96,6 +101,12 @@
       "description": "The Gradle example's own artifacts follow the release (release-please bumps its version), not Renovate; its wrapper is a normal gradle-wrapper update",
       "matchManagers": ["gradle"],
       "matchPackageNames": ["io.github.marmer.testutils:*"],
+      "enabled": false
+    },
+    {
+      "description": "The java-version inputs of setup-java are chosen on purpose (17 and 21 are supported, the release builds on 21); Renovate must not raise them. Only the latest CI leg moves, through the custom manager below",
+      "matchManagers": ["github-actions"],
+      "matchDatasources": ["java-version"],
       "enabled": false
     },
     {
