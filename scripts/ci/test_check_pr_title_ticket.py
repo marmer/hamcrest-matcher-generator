@@ -124,6 +124,11 @@ class WorkflowTest(unittest.TestCase):
     def test_the_workflow_runs_the_ticket_check_script(self):
         self.assertTrue(any("python3 scripts/ci/check-pr-title-ticket.py" in line for line in self.lines))
 
+    def test_the_workflow_runs_on_pull_request_because_github_blocks_pull_request_target(self):
+        triggers = [line.strip() for line in self.lines if line.strip().startswith("pull_request")]
+
+        self.assertEqual(["pull_request:"], triggers)
+
     def test_the_checkout_keeps_no_credentials_and_has_no_ref(self):
         checkout = next(index for index, line in enumerate(self.lines) if "actions/checkout@" in line)
         block = self.lines[checkout:checkout + 4]

@@ -4,7 +4,7 @@ name: PR title
 # CHANGELOG from it, so it must follow Conventional Commits and name the ticket it closes (`(#284)`); bots are exempt
 # from the ticket number. The job name `PR title` is a check (not required by the `main` ruleset).
 on:
-  pull_request_target:
+  pull_request:
     types: [ opened, edited, synchronize, reopened ]
 
 permissions:
@@ -18,13 +18,14 @@ jobs:
       contents: read
       pull-requests: read
     steps:
-      # pull_request_target is safe here: the job checks out the base branch only, never the pull request's code, and
-      # runs only the scripts of the base branch. The title reaches the script through env, never through a shell line.
+      # pull_request, not pull_request_target: GitHub blocks the latter in public repositories since 2026-12-02, and the
+      # check needs no secrets and only read access. The title reaches the script through env, never through a shell line.
       - uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # v6.1.4
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # No `ref:`: pull_request_target checks out the base ref by default, never the pull request head.
+      # No `ref:`: pull_request checks out the merge of the pull request into its base, so a pull request that changes
+      # the script is checked by its own version. That is acceptable because the check is not required.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
