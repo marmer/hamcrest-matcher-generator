@@ -8,7 +8,7 @@ The generators work with Kotlin classes as they work with Java beans. Java tests
 
 * Java 17 or newer, as for every other project.
 * `kotlin-stdlib` on the classpath of the Kotlin compilation. The generator artifacts do not bring it in.
-* A Kotlin compiler that runs KAPT. The generated DSL uses only Kotlin 1.9 language features. The project builds its examples with Kotlin 2.1; older compilers are not tested.
+* A Kotlin compiler that runs KAPT. The generated DSL uses only Kotlin 1.9 language features. The project builds its examples with Kotlin 2.3; older compilers are not tested.
 
 If your project must keep the Kotlin 1.9 language level, set `languageVersion` and `apiVersion` to 1.9 on the `kotlin-maven-plugin`, as the end-to-end module `hamcrest-matcher-generator-endtoend-plain-kotlin` does:
 
