@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Runtime and unknown scopes
-        uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
           fail-on-severity: low
           fail-on-scopes: runtime, unknown
@@ -33,7 +33,7 @@ jobs:
           # LicenseRef-scancode-public-domain, which the runtime allow-list does not take; the plugin is a build plugin
           # that the root pom pins in pluginManagement. Allowed here by purl, in runtime and unknown scopes, because the owner
           # confirmed them as allowed dependencies.
-          # license-maven-plugin 2.9.0 is reported as LicenseRef-github-NOASSERTION; its POM declares LGPL-3.0, as 2.8.0 did.
+          # license-maven-plugin 2.10.1 is reported as LicenseRef-github-NOASSERTION; its POM declares LGPL-3.0, as 2.9.0 did.
           # It is a build plugin (third-party licence report), never part of a published jar. Allowed by purl like the others;
           # the LGPL-3.0 build-time use is the owner's call (PR #513).
           allow-dependencies-licenses: pkg:maven/org.codehaus.mojo/build-helper-maven-plugin, pkg:maven/org.codehaus.mojo/license-maven-plugin, pkg:maven/com.github.javaparser/javaparser-core, pkg:maven/org.apache.maven.plugins/maven-invoker-plugin, pkg:maven/org.apache.maven.plugins/maven-javadoc-plugin, pkg:maven/org.apache.maven.plugins/maven-site-plugin
@@ -42,7 +42,7 @@ jobs:
         # Runs even when the runtime step found a violation, so a pull request that breaks both scopes reports both.
         # Still blocking: a violation fails this step and therefore the job.
         if: success() || failure()
-        uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
           fail-on-severity: low
           fail-on-scopes: development
